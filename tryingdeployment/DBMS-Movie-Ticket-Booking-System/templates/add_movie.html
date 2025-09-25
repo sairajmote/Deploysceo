@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Add Movie - Movie Booking System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-plus"></i> Add New Movie</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="movie_id" class="form-label">Movie ID *</label>
+                            <input type="text" class="form-control" id="movie_id" name="movie_id" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="movie_name" class="form-label">Movie Name *</label>
+                            <input type="text" class="form-control" id="movie_name" name="movie_name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="release_date" class="form-label">Release Date</label>
+                            <input type="date" class="form-control" id="release_date" name="release_date">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="director" class="form-label">Director</label>
+                            <input type="text" class="form-control" id="director" name="director">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="cast" class="form-label">Cast</label>
+                        <textarea class="form-control" id="cast" name="cast" rows="2" placeholder="Enter main cast members"></textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="budget" class="form-label">Budget (Crores INR)</label>
+                            <input type="number" step="0.1" class="form-control" id="budget" name="budget" placeholder="e.g., 150.5">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="duration" class="form-label">Duration (Hours)</label>
+                            <input type="number" step="0.1" class="form-control" id="duration" name="duration" placeholder="e.g., 2.5">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="rating" class="form-label">Rating (Out of 5)</label>
+                            <input type="number" step="0.1" min="0" max="5" class="form-control" id="rating" name="rating" placeholder="e.g., 4.2">
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Home
+                        </a>
+                        <div>
+                            <button type="reset" class="btn btn-warning me-2">
+                                <i class="fas fa-undo"></i> Clear
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Add Movie
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle"></i> Instructions</h5>
+            </div>
+            <div class="card-body">
+                <ul class="mb-0">
+                    <li><strong>Movie ID</strong> and <strong>Movie Name</strong> are required fields.</li>
+                    <li>Use a unique Movie ID for each movie (e.g., MOV001, MOV002).</li>
+                    <li>Budget should be entered in Indian Rupees (Crores).</li>
+                    <li>Duration should be in hours (e.g., 2.5 for 2 hours 30 minutes).</li>
+                    <li>Rating should be between 0 and 5.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Auto-generate Movie ID based on movie name
+    document.getElementById('movie_name').addEventListener('input', function() {
+        const movieName = this.value;
+        const movieId = document.getElementById('movie_id');
+        
+        if (movieName && !movieId.value) {
+            // Generate ID from movie name
+            const id = 'MOV' + movieName.substring(0, 3).toUpperCase() + Math.floor(Math.random() * 1000);
+            movieId.value = id;
+        }
+    });
+</script>
+{% endblock %}
